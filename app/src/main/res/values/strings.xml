@@ -1,3 +1,30 @@
 <resources>
-    <string name="app_name">MobileApps2025-2401321047</string>
+    <string name="app_name">Финансов съветник</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_dashboard">Табло</string>
+    <string name="nav_expenses">Разходи</string>
+    <string name="nav_goal">Цел</string>
+    <string name="nav_profile">Профил</string>
+
+    <!-- Placeholder screens (Checkpoint A) -->
+    <string name="dashboard_placeholder">Тук ще се показват планът за целта, спешният фонд, известията и диаграмата на разходите.</string>
+    <string name="expenses_placeholder">Тук ще се показва списъкът с разходи по месеци.</string>
+    <string name="goal_placeholder">Тук ще се задават целта (сума и валута) и редът на разпределение.</string>
+    <string name="profile_placeholder">Тук ще се въвеждат възраст, доход, спестявания, режим на спестяване и категории.</string>
+
+    <!-- Expense form -->
+    <string name="expense_new_title">Нов разход</string>
+    <string name="expense_edit_title">Редакция на разход</string>
+    <string name="expense_form_placeholder">Тук ще бъде формата за сума, дата и категория.</string>
+    <string name="add_expense">Добави разход</string>
+    <string name="navigate_back">Назад</string>
+    <string name="scan_receipt">Сканирай бон</string>
+    <string name="scan_cancelled">Сканирането е отменено.</string>
+    <string name="scan_result">Сканиран код: %1$s</string>
+
+    <!-- Scanner -->
+    <string name="scanner_title">Сканиране на бон</string>
+    <string name="scanner_placeholder">Тук ще бъде камерата за сканиране на QR кода от фискалния бон.</string>
+    <string name="close">Затвори</string>
 </resources>

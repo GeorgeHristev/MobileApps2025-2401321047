@@ -1,50 +1,64 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
-# Gradle files
+# ---------------------------------------------------------------
+# Gradle / Kotlin build output (regenerated on every build)
+# ---------------------------------------------------------------
 .gradle/
 build/
 .kotlin/
+# NOTE: gradle/wrapper/gradle-wrapper.jar MUST stay committed.
 
-# Local configuration file (sdk path, etc)
+# ---------------------------------------------------------------
+# Local machine configuration (SDK path, etc.)
+# ---------------------------------------------------------------
 local.properties
 
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
+# ---------------------------------------------------------------
+# Android Studio / IntelliJ
+# ---------------------------------------------------------------
+.idea/
+*.iml
+*.iws
+*.ipr
 captures/
+.navigation/
 .externalNativeBuild/
 .cxx/
-*.aab
+
+# ---------------------------------------------------------------
+# Build artifacts
+# ---------------------------------------------------------------
 *.apk
+*.aab
+*.ap_
+*.dex
 output-metadata.json
+# Exception: the graded release APK is committed on purpose
+!/apk/app-release.apk
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
+# ---------------------------------------------------------------
+# Signing & secrets (never commit)
+# ---------------------------------------------------------------
 *.jks
 *.keystore
-
-# Google Services (e.g. APIs or Firebase)
+keystore.properties
+*.env
+.env.*
 google-services.json
 
-# Android Profiling
+# ---------------------------------------------------------------
+# Logs, profiling and heap dumps
+# ---------------------------------------------------------------
+*.log
 *.hprof
+*.trace
+
+# ---------------------------------------------------------------
+# OS files
+# ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------
+# Claude Code personal settings (shared settings.json may be committed)
+# ---------------------------------------------------------------
+.claude/settings.local.json

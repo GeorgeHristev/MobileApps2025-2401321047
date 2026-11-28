@@ -23,6 +23,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Internal screen: started only from our app via the Activity Result API. -->
+        <activity
+            android:name=".scanner.ScannerActivity"
+            android:exported="false"
+            android:label="@string/scanner_title"
+            android:theme="@style/Theme.MobileApps20252401321047" />
     </application>
 
 </manifest>
