@@ -28,6 +28,10 @@ interface ExpenseDao {
     @Query("SELECT * FROM expenses WHERE id = :id")
     fun observeById(id: Long): Flow<Expense?>
 
+    /** One-time check (not a Flow): is this receipt already saved? Returns the expense id or null. */
+    @Query("SELECT id FROM expenses WHERE qrReceiptId = :qrReceiptId LIMIT 1")
+    suspend fun findIdByQrReceiptId(qrReceiptId: String): Long?
+
     @Insert
     suspend fun insertAll(expenses: List<Expense>)
 

@@ -49,15 +49,6 @@ import com.example.mobileapps2025_2401321047.ui.components.DropdownField
 import com.example.mobileapps2025_2401321047.ui.components.toDisplayText
 import java.time.LocalDate
 
-/** Result of the last receipt scan, shown under the scan button. */
-sealed interface ScanFeedback {
-    data object None : ScanFeedback
-
-    data object Cancelled : ScanFeedback
-
-    data class Scanned(val qrText: String) : ScanFeedback
-}
-
 private const val MILLIS_PER_DAY = 24L * 60 * 60 * 1000
 
 /** Stateful wrapper: ViewModel + ScannerActivity launcher → stateless [ExpenseFormScreen]. */
@@ -73,22 +64,11 @@ fun ExpenseFormRoute(
         if (uiState.isFinished) onDone()
     }
 
-    // Temporary until the real scanner exists; then the result will fill the form via the ViewModel.
-    var scannedText by rememberSaveable { mutableStateOf<String?>(null) }
-    var scanCancelled by rememberSaveable { mutableStateOf(false) }
-    val scanLauncher = rememberLauncherForActivityResult(ScanReceiptContract()) { qrText ->
-        scannedText = qrText
-        scanCancelled = qrText == null
-    }
-    val scanFeedback = when {
-        scannedText != null -> ScanFeedback.Scanned(scannedText.orEmpty())
-        scanCancelled -> ScanFeedback.Cancelled
-        else -> ScanFeedback.None
-    }
+    // Activity Result API: starts ScannerActivity; the parsed receipt (or null) goes to the ViewModel.
+    val scanLauncher = rememberLauncherForActivityResult(ScanReceiptContract(), viewModel::onReceiptScanned)
 
     ExpenseFormScreen(
         uiState = uiState,
-        scanFeedback = scanFeedback,
         onAmountChange = viewModel::onAmountChange,
         onCategorySelect = viewModel::onCategorySelect,
         onDateSelect = viewModel::onDateSelect,
@@ -105,7 +85,6 @@ fun ExpenseFormRoute(
 @Composable
 fun ExpenseFormScreen(
     uiState: ExpenseFormUiState,
-    scanFeedback: ScanFeedback,
     onAmountChange: (String) -> Unit,
     onCategorySelect: (Category) -> Unit,
     onDateSelect: (LocalDate) -> Unit,
@@ -197,16 +176,23 @@ fun ExpenseFormScreen(
                     modifier = Modifier.padding(start = ButtonDefaults.IconSpacing),
                 )
             }
-            val feedbackText = when (scanFeedback) {
-                ScanFeedback.None -> null
-                ScanFeedback.Cancelled -> stringResource(R.string.scan_cancelled)
-                is ScanFeedback.Scanned -> stringResource(R.string.scan_result, scanFeedback.qrText)
-            }
-            if (feedbackText != null) {
+            uiState.qrReceiptId?.let { receiptId ->
                 Text(
-                    text = feedbackText,
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = stringResource(R.string.receipt_attached, receiptId),
+                    style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            uiState.message?.let { message ->
+                Text(
+                    text = stringResource(message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    // A rejected (duplicate) receipt is shown as an error, other messages neutrally.
+                    color = if (message == R.string.receipt_duplicate) {
+                        MaterialTheme.colorScheme.error
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                 )
             }
 

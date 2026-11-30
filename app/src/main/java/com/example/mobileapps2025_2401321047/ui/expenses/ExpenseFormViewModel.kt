@@ -8,7 +8,9 @@ import com.example.mobileapps2025_2401321047.data.local.entity.Category
 import com.example.mobileapps2025_2401321047.data.local.entity.Expense
 import com.example.mobileapps2025_2401321047.data.repository.CategoryRepository
 import com.example.mobileapps2025_2401321047.data.repository.ExpenseRepository
+import com.example.mobileapps2025_2401321047.data.repository.SaveExpenseResult
 import com.example.mobileapps2025_2401321047.domain.Money
+import com.example.mobileapps2025_2401321047.domain.ScannedReceipt
 import com.example.mobileapps2025_2401321047.ui.navigation.ExpenseFormDestination
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,7 +23,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
 
-/** Error fields hold string resource IDs (R.string.*); null = no error. */
+/** Error and message fields hold string resource IDs (R.string.*); null = none. */
 data class ExpenseFormUiState(
     val isNew: Boolean = true,
     val isLoading: Boolean = true,
@@ -32,6 +34,10 @@ data class ExpenseFormUiState(
     val categoryError: Int? = null,
     val date: LocalDate = LocalDate.now(),
     val note: String = "",
+    /** Id of the scanned receipt this expense comes from (null = entered manually). */
+    val qrReceiptId: String? = null,
+    /** Result of the last scan / save attempt, e.g. "receipt already saved". */
+    val message: Int? = null,
     /** true after save/delete → the screen closes itself. */
     val isFinished: Boolean = false,
 )
@@ -39,8 +45,8 @@ data class ExpenseFormUiState(
 /**
  * Add / edit / delete one expense.
  *
- * Everything the user types is written to [SavedStateHandle] (not to plain variables), so the
- * unsaved input survives rotation AND the system killing the app in the background.
+ * Everything the user types (and the scanned receipt id) is written to [SavedStateHandle],
+ * so unsaved input survives rotation AND the system killing the app in the background.
  * The UI state is then built from those saved values + the categories from Room.
  */
 @HiltViewModel
@@ -56,8 +62,11 @@ class ExpenseFormViewModel @Inject constructor(
     private val isNew = expenseId == ExpenseFormDestination.NEW_EXPENSE_ID
 
     private val isFinished = MutableStateFlow(false)
+    private val message = MutableStateFlow<Int?>(null)
 
     private data class Input(val amountText: String, val categoryId: Long, val dateEpochDay: Long, val note: String)
+
+    private data class Extras(val qrReceiptId: String?, val message: Int?, val finished: Boolean)
 
     private val input = combine(
         savedStateHandle.getStateFlow(KEY_AMOUNT, ""),
@@ -67,13 +76,20 @@ class ExpenseFormViewModel @Inject constructor(
         ::Input,
     )
 
+    private val extras = combine(
+        savedStateHandle.getStateFlow<String?>(KEY_QR_ID, null),
+        message,
+        isFinished,
+        ::Extras,
+    )
+
     val uiState: StateFlow<ExpenseFormUiState> = combine(
         input,
         savedStateHandle.getStateFlow(KEY_LOADED, false),
         savedStateHandle.getStateFlow(KEY_SHOW_ERRORS, false),
         categoryRepository.observeCategories(),
-        isFinished,
-    ) { input, loaded, showErrors, categories, finished ->
+        extras,
+    ) { input, loaded, showErrors, categories, extras ->
         val selected = categories.firstOrNull { it.id == input.categoryId }
         ExpenseFormUiState(
             isNew = isNew,
@@ -86,7 +102,9 @@ class ExpenseFormViewModel @Inject constructor(
             categoryError = if (showErrors && selected == null) R.string.error_category_required else null,
             date = LocalDate.ofEpochDay(input.dateEpochDay),
             note = input.note,
-            isFinished = finished,
+            qrReceiptId = extras.qrReceiptId,
+            message = extras.message,
+            isFinished = extras.finished,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ExpenseFormUiState(isNew = isNew))
 
@@ -112,6 +130,7 @@ class ExpenseFormViewModel @Inject constructor(
         savedStateHandle[KEY_CATEGORY_ID] = expense.categoryId
         savedStateHandle[KEY_DATE] = expense.dateEpochDay
         savedStateHandle[KEY_NOTE] = expense.note.orEmpty()
+        savedStateHandle[KEY_QR_ID] = expense.qrReceiptId
         savedStateHandle[KEY_LOADED] = true
     }
 
@@ -131,6 +150,29 @@ class ExpenseFormViewModel @Inject constructor(
         savedStateHandle[KEY_NOTE] = text
     }
 
+    /**
+     * Result from ScannerActivity. null = the user closed the scanner.
+     * A receipt that is already saved (as another expense) is rejected with a message;
+     * otherwise amount and date are filled in and the user only picks the category.
+     */
+    fun onReceiptScanned(receipt: ScannedReceipt?) {
+        if (receipt == null) {
+            message.value = R.string.scan_cancelled
+            return
+        }
+        viewModelScope.launch {
+            val ownerId = expenseRepository.findExpenseIdByReceipt(receipt.qrReceiptId)
+            if (ownerId != null && ownerId != expenseId) {
+                message.value = R.string.receipt_duplicate
+                return@launch
+            }
+            savedStateHandle[KEY_AMOUNT] = Money.toInputText(receipt.amountCents)
+            savedStateHandle[KEY_DATE] = receipt.date.toEpochDay()
+            savedStateHandle[KEY_QR_ID] = receipt.qrReceiptId
+            message.value = R.string.scan_filled
+        }
+    }
+
     fun onSave() {
         savedStateHandle[KEY_SHOW_ERRORS] = true
         val amountCents = validAmountCents(savedStateHandle[KEY_AMOUNT] ?: "") ?: return
@@ -140,20 +182,23 @@ class ExpenseFormViewModel @Inject constructor(
             val categoryExists = categoryRepository.observeCategories().first().any { it.id == categoryId }
             if (!categoryExists) return@launch
 
-            // Keep fields this form does not edit (scanned receipt, photo).
+            // Keep the photo, which this form does not edit.
             val existing = if (isNew) null else expenseRepository.observeExpense(expenseId).first()
-            expenseRepository.saveExpense(
+            val result = expenseRepository.saveExpense(
                 Expense(
                     id = existing?.id ?: 0,
                     amountCents = amountCents,
                     categoryId = categoryId,
                     dateEpochDay = savedStateHandle[KEY_DATE] ?: LocalDate.now().toEpochDay(),
                     note = savedStateHandle.get<String>(KEY_NOTE)?.trim()?.ifEmpty { null },
-                    qrReceiptId = existing?.qrReceiptId,
+                    qrReceiptId = savedStateHandle[KEY_QR_ID],
                     photoPath = existing?.photoPath,
                 ),
             )
-            isFinished.value = true
+            when (result) {
+                SaveExpenseResult.SAVED -> isFinished.value = true
+                SaveExpenseResult.DUPLICATE_RECEIPT -> message.value = R.string.receipt_duplicate
+            }
         }
     }
 
@@ -171,6 +216,7 @@ class ExpenseFormViewModel @Inject constructor(
         private const val KEY_CATEGORY_ID = "categoryId"
         private const val KEY_DATE = "dateEpochDay"
         private const val KEY_NOTE = "note"
+        private const val KEY_QR_ID = "qrReceiptId"
         private const val KEY_LOADED = "loaded"
         private const val KEY_SHOW_ERRORS = "showErrors"
         private const val NO_CATEGORY = 0L

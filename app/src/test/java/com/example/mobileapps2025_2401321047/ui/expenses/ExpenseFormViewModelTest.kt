@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.example.mobileapps2025_2401321047.R
 import com.example.mobileapps2025_2401321047.data.local.entity.Category
 import com.example.mobileapps2025_2401321047.data.local.entity.Expense
+import com.example.mobileapps2025_2401321047.domain.ScannedReceipt
 import com.example.mobileapps2025_2401321047.testutil.FakeCategoryRepository
 import com.example.mobileapps2025_2401321047.testutil.FakeExpenseRepository
 import com.example.mobileapps2025_2401321047.testutil.MainDispatcherRule
@@ -20,6 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.time.LocalDate
+import java.time.LocalTime
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ExpenseFormViewModelTest {
@@ -113,6 +115,74 @@ class ExpenseFormViewModelTest {
         collect(recreated)
 
         assertEquals("9,99", recreated.uiState.value.amountText)
+    }
+
+    private val receipt = ScannedReceipt(
+        fiscalDeviceNumber = "DT123456",
+        receiptNumber = "0001234",
+        date = LocalDate.of(2026, 11, 28),
+        time = LocalTime.of(14, 35, 12),
+        amountCents = 23_40,
+    )
+
+    @Test
+    fun `scanned receipt fills amount and date and is saved with its id`() = runTest {
+        val viewModel = createViewModel(ExpenseFormDestination.NEW_EXPENSE_ID)
+        collect(viewModel)
+
+        viewModel.onReceiptScanned(receipt)
+
+        val state = viewModel.uiState.value
+        assertEquals("23,40", state.amountText)
+        assertEquals(LocalDate.of(2026, 11, 28), state.date)
+        assertEquals("DT123456-0001234", state.qrReceiptId)
+        assertEquals(R.string.scan_filled, state.message)
+        assertNull(state.selectedCategory) // the user still chooses the category
+
+        viewModel.onCategorySelect(food)
+        viewModel.onSave()
+
+        assertEquals("DT123456-0001234", expenseRepository.expenses.value.last().qrReceiptId)
+        assertTrue(viewModel.uiState.value.isFinished)
+    }
+
+    @Test
+    fun `an already saved receipt is rejected with a message, not saved twice`() = runTest {
+        expenseRepository.expenses.value += existing.copy(id = 8, qrReceiptId = receipt.qrReceiptId)
+        val viewModel = createViewModel(ExpenseFormDestination.NEW_EXPENSE_ID)
+        collect(viewModel)
+
+        viewModel.onReceiptScanned(receipt)
+
+        assertEquals(R.string.receipt_duplicate, viewModel.uiState.value.message)
+        assertEquals("", viewModel.uiState.value.amountText) // form not filled
+        assertNull(viewModel.uiState.value.qrReceiptId)
+    }
+
+    @Test
+    fun `duplicate receipt at save time shows a message instead of crashing`() = runTest {
+        val viewModel = createViewModel(ExpenseFormDestination.NEW_EXPENSE_ID)
+        collect(viewModel)
+        viewModel.onReceiptScanned(receipt)
+        viewModel.onCategorySelect(food)
+
+        // Meanwhile the same receipt gets saved somewhere else.
+        expenseRepository.expenses.value += existing.copy(id = 8, qrReceiptId = receipt.qrReceiptId)
+        viewModel.onSave()
+
+        assertEquals(R.string.receipt_duplicate, viewModel.uiState.value.message)
+        assertFalse(viewModel.uiState.value.isFinished)
+        assertEquals(2, expenseRepository.expenses.value.size)
+    }
+
+    @Test
+    fun `closing the scanner shows a neutral message`() = runTest {
+        val viewModel = createViewModel(ExpenseFormDestination.NEW_EXPENSE_ID)
+        collect(viewModel)
+
+        viewModel.onReceiptScanned(null)
+
+        assertEquals(R.string.scan_cancelled, viewModel.uiState.value.message)
     }
 
     @Test

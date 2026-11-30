@@ -4,22 +4,25 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContract
+import com.example.mobileapps2025_2401321047.domain.FiscalReceiptParser
+import com.example.mobileapps2025_2401321047.domain.ScannedReceipt
 
 /**
- * Activity Result API contract: "start ScannerActivity, give me back the scanned QR text".
+ * Activity Result API contract: "start ScannerActivity, give me back the scanned receipt".
  *
  * Input:  nothing (Unit).
- * Output: the raw QR text, or null if the user closed the scanner without scanning.
- * (Later the QR text will be parsed into amount + date of the fiscal receipt.)
+ * Output: the parsed receipt, or null if the user closed the scanner without a valid code.
+ * ScannerActivity returns the raw QR text (a simple String travels easily in an Intent);
+ * it is parsed here with the same pure parser that ScannerActivity used to validate it.
  */
-class ScanReceiptContract : ActivityResultContract<Unit, String?>() {
+class ScanReceiptContract : ActivityResultContract<Unit, ScannedReceipt?>() {
 
     override fun createIntent(context: Context, input: Unit): Intent =
         Intent(context, ScannerActivity::class.java)
 
-    override fun parseResult(resultCode: Int, intent: Intent?): String? =
+    override fun parseResult(resultCode: Int, intent: Intent?): ScannedReceipt? =
         if (resultCode == Activity.RESULT_OK) {
-            intent?.getStringExtra(ScannerActivity.EXTRA_QR_TEXT)
+            FiscalReceiptParser.parse(intent?.getStringExtra(ScannerActivity.EXTRA_QR_TEXT))
         } else {
             null
         }

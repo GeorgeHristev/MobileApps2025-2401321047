@@ -111,7 +111,10 @@
     <string name="delete_expense_message">Сигурни ли сте, че искате да изтриете този разход? Действието е необратимо.</string>
     <string name="scan_receipt">Сканирай бон</string>
     <string name="scan_cancelled">Сканирането е отменено.</string>
-    <string name="scan_result">Сканиран код: %1$s</string>
+    <string name="scan_filled">Сумата и датата са попълнени от бона. Изберете категория.</string>
+    <string name="receipt_duplicate">Този бон вече е записан като разход.</string>
+    <!-- %1$s = receipt id (fiscal device number + receipt number) -->
+    <string name="receipt_attached">Бон: %1$s</string>
 
     <!-- Profile -->
     <string name="profile_personal_section">Лични данни</string>
@@ -171,6 +174,17 @@
 
     <!-- Scanner -->
     <string name="scanner_title">Сканиране на бон</string>
-    <string name="scanner_placeholder">Тук ще бъде камерата за сканиране на QR кода от фискалния бон.</string>
     <string name="close">Затвори</string>
+    <string name="scanner_hint">Насочете камерата към QR кода в долната част на касовата бележка.</string>
+    <string name="scanner_not_receipt">Този QR код не е от фискален бон. Опитайте с друг код.</string>
+    <string name="camera_permission_rationale">Камерата е нужна, за да сканирате QR кода от касовата бележка. Можете и да въведете кода ръчно по-долу.</string>
+    <string name="camera_permission_retry">Опитай пак</string>
+    <string name="camera_permission_permanent">Достъпът до камерата е отказан. Разрешете го от настройките на приложението или въведете кода ръчно по-долу.</string>
+    <string name="open_settings">Отвори настройките</string>
+    <string name="camera_unavailable">Камерата не е налична на това устройство. Въведете кода ръчно по-долу.</string>
+    <string name="manual_entry_title">Въведи кода ръчно</string>
+    <string name="manual_entry_label">Текст от QR кода</string>
+    <string name="manual_entry_example">Пример: DT123456*0001234*2026-11-30*14:35:12*23.40</string>
+    <string name="manual_entry_error">Кодът не е във формата на фискален бон.</string>
+    <string name="manual_entry_submit">Използвай кода</string>
 </resources>
