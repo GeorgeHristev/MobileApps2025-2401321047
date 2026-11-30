@@ -4,11 +4,11 @@ import com.example.mobileapps2025_2401321047.data.local.entity.ExchangeRate
 import com.example.mobileapps2025_2401321047.data.local.seed.SeedData
 import com.example.mobileapps2025_2401321047.domain.SpendingAlert
 import com.example.mobileapps2025_2401321047.domain.model.SavingMode
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
 
 /** Runs the dashboard calculation on the real demo data, i.e. checks what the demo will show. */
 class DashboardStateTest {

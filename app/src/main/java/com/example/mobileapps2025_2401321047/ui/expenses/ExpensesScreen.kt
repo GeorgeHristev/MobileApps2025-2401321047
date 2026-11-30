@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
@@ -20,6 +21,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,6 +67,15 @@ fun ExpensesScreen(
     onOpenExpense: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val listState = rememberLazyListState()
+    // LazyColumn keeps the rows that were visible in place when a new row is inserted above them,
+    // so a just-added expense (newest = first) would be hidden above the screen. When the first row
+    // changes (new expense or another month), jump back to the top so the user sees it.
+    val firstItemId = uiState.items.firstOrNull()?.id
+    LaunchedEffect(firstItemId) {
+        if (firstItemId != null) listState.scrollToItem(0)
+    }
+
     Box(modifier = modifier.fillMaxSize()) {
         Column(modifier = Modifier.fillMaxSize()) {
             MonthSwitcher(
@@ -93,6 +104,7 @@ fun ExpensesScreen(
                     modifier = Modifier.fillMaxWidth().padding(32.dp),
                 )
                 else -> LazyColumn(
+                    state = listState,
                     // Extra space at the bottom so the "+" button does not cover the last row.
                     contentPadding = PaddingValues(bottom = 88.dp),
                 ) {
@@ -118,12 +130,7 @@ fun ExpensesScreen(
 }
 
 @Composable
-private fun MonthSwitcher(
-    title: String,
-    canGoNext: Boolean,
-    onPrevious: () -> Unit,
-    onNext: () -> Unit,
-) {
+private fun MonthSwitcher(title: String, canGoNext: Boolean, onPrevious: () -> Unit, onNext: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()

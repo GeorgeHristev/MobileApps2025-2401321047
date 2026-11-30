@@ -53,10 +53,7 @@ private const val MILLIS_PER_DAY = 24L * 60 * 60 * 1000
 
 /** Stateful wrapper: ViewModel + ScannerActivity launcher → stateless [ExpenseFormScreen]. */
 @Composable
-fun ExpenseFormRoute(
-    onDone: () -> Unit,
-    viewModel: ExpenseFormViewModel = hiltViewModel(),
-) {
+fun ExpenseFormRoute(onDone: () -> Unit, viewModel: ExpenseFormViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     // After a successful save/delete, leave the screen exactly once.
@@ -225,7 +222,8 @@ fun ExpenseFormScreen(
 
     if (showDatePicker) {
         // DatePicker works with UTC milliseconds; epochDay × millis-per-day converts exactly.
-        val pickerState = rememberDatePickerState(initialSelectedDateMillis = uiState.date.toEpochDay() * MILLIS_PER_DAY)
+        val pickerState =
+            rememberDatePickerState(initialSelectedDateMillis = uiState.date.toEpochDay() * MILLIS_PER_DAY)
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {

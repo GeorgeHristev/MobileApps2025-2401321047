@@ -25,6 +25,8 @@ object PlanCalculator {
 
     const val LEISURE_MODE_PERCENT = 20
     const val ESSENTIAL_AVERAGE_MONTHS = 3
+    private const val PERCENT = 100
+    private const val MONTHS_PER_YEAR = 12
 
     /**
      * Average monthly essential spending over the [monthsBack] full months BEFORE [currentMonth]
@@ -57,7 +59,7 @@ object PlanCalculator {
         when (mode) {
             SavingMode.STRICT -> incomeCents - essentialCents
             SavingMode.NORMAL -> incomeCents - essentialCents - leisureBudgetCents
-            SavingMode.LEISURE -> divideRounded(incomeCents * LEISURE_MODE_PERCENT, 100)
+            SavingMode.LEISURE -> divideRounded(incomeCents * LEISURE_MODE_PERCENT, PERCENT.toLong())
         }
 
     /** A mode is impossible if it saves nothing, or more than what is left after essential expenses. */
@@ -103,8 +105,8 @@ object PlanCalculator {
      * It is an illustration only, not financial advice.
      */
     fun futureValue(monthlyPaymentCents: Long, annualRatePercent: Double, years: Int): Long {
-        val n = years * 12
-        val r = annualRatePercent / 100 / 12
+        val n = years * MONTHS_PER_YEAR
+        val r = annualRatePercent / PERCENT / MONTHS_PER_YEAR
         if (r == 0.0) return monthlyPaymentCents * n
         return (monthlyPaymentCents * ((1 + r).pow(n) - 1) / r).roundToLong()
     }
@@ -125,7 +127,13 @@ object PlanCalculator {
             mode = mode,
             monthlySavingsCents = savings,
             isPossible = possible,
-            monthsToGoal = if (possible && neededForGoalCents != null) monthsToGoal(neededForGoalCents, savings) else null,
+            monthsToGoal = if (possible &&
+                neededForGoalCents != null
+            ) {
+                monthsToGoal(neededForGoalCents, savings)
+            } else {
+                null
+            },
         )
     }
 

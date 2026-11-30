@@ -10,10 +10,7 @@ import java.time.YearMonth
  * This month so far vs. the SAME days of last month (1st – today's day).
  * Comparing a half month with a full month would always look like "less spending".
  */
-data class MonthComparison(
-    val currentCents: Long,
-    val previousCents: Long,
-) {
+data class MonthComparison(val currentCents: Long, val previousCents: Long) {
     /** +12 = 12% more than last month; null when last month had no spending (no base to compare). */
     val changePercent: Int?
         get() = if (previousCents == 0L) null else ((currentCents - previousCents) * 100 / previousCents).toInt()

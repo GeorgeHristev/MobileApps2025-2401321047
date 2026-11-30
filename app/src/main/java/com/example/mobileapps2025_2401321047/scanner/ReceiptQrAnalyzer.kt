@@ -19,10 +19,8 @@ import java.util.concurrent.atomic.AtomicBoolean
  * - A QR that is not a receipt triggers [onOtherQrCode] (to show a hint) and scanning goes on.
  * - Every frame must be closed, otherwise CameraX stops delivering new ones.
  */
-class ReceiptQrAnalyzer(
-    private val onReceiptFound: (String) -> Unit,
-    private val onOtherQrCode: () -> Unit,
-) : ImageAnalysis.Analyzer {
+class ReceiptQrAnalyzer(private val onReceiptFound: (String) -> Unit, private val onOtherQrCode: () -> Unit) :
+    ImageAnalysis.Analyzer {
 
     private val scanner = BarcodeScanning.getClient(
         BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build(),

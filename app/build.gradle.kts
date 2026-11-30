@@ -5,6 +5,10 @@ plugins {
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.room)
+    // Code quality: formatting (ktlint), static analysis (detekt), test coverage (Kover)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.detekt)
+    alias(libs.plugins.kover)
 }
 
 android {
@@ -47,6 +51,43 @@ room {
     schemaDirectory("$projectDir/schemas")
 }
 
+ktlint {
+    // Rules and line length come from .editorconfig in the project root.
+    android.set(true)
+}
+
+detekt {
+    // Default detekt rules + our small adjustments for Jetpack Compose in config/detekt/detekt.yml.
+    buildUponDefaultConfig = true
+    config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+    source.setFrom("src/main/java", "src/test/java", "src/androidTest/java")
+}
+
+kover {
+    reports {
+        filters {
+            excludes {
+                // Generated code (Hilt, Room, Compose compiler, resources) is not our logic.
+                classes(
+                    "*Hilt_*",
+                    "*_HiltModules*",
+                    "*_Factory*",
+                    "*_MembersInjector",
+                    "*_Impl*",
+                    "*ComposableSingletons*",
+                    "*.BuildConfig",
+                    "*.R",
+                    "*.R$*",
+                    "dagger.hilt.internal.*",
+                    "hilt_aggregated_deps.*",
+                )
+                // UI and Android framework classes are covered by the Compose UI test, not unit tests.
+                annotatedBy("androidx.compose.runtime.Composable")
+            }
+        }
+    }
+}
+
 dependencies {
     coreLibraryDesugaring(libs.desugar.jdk.libs)
 
@@ -85,4 +126,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Detects memory leaks (Activities, ViewModels...) automatically – only in debug builds.
+    debugImplementation(libs.leakcanary.android)
 }

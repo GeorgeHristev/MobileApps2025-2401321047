@@ -3,11 +3,11 @@ package com.example.mobileapps2025_2401321047.domain
 import com.example.mobileapps2025_2401321047.domain.model.CategoryBudget
 import com.example.mobileapps2025_2401321047.domain.model.CategoryTotal
 import com.example.mobileapps2025_2401321047.domain.model.Spending
+import java.time.LocalDate
+import java.time.YearMonth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
-import java.time.YearMonth
 
 class SpendingStatsTest {
 
@@ -35,7 +35,7 @@ class SpendingStatsTest {
         val spending = listOf(
             Spending(1, 100_00, LocalDate.of(2026, 11, 5)),
             Spending(1, 50_00, LocalDate.of(2026, 10, 5)),
-            Spending(1, 70_00, LocalDate.of(2026, 10, 15)),  // after "day 10" → not counted
+            Spending(1, 70_00, LocalDate.of(2026, 10, 15)), // after "day 10" → not counted
         )
         val comparison = SpendingStats.compareWithPreviousMonth(spending, today = LocalDate.of(2026, 11, 10))
 

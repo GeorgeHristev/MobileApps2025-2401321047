@@ -5,9 +5,9 @@ import com.example.mobileapps2025_2401321047.data.local.dao.SavingsBucketDao
 import com.example.mobileapps2025_2401321047.data.local.entity.Goal
 import com.example.mobileapps2025_2401321047.data.local.entity.SavingsBucket
 import com.example.mobileapps2025_2401321047.domain.model.BucketType
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
 /** The goal and the allocation order of savings – both are edited on the "Цел" screen. */
 interface GoalRepository {
@@ -21,10 +21,8 @@ interface GoalRepository {
     suspend fun savePriorityOrder(order: List<BucketType>)
 }
 
-class RoomGoalRepository @Inject constructor(
-    private val goalDao: GoalDao,
-    private val bucketDao: SavingsBucketDao,
-) : GoalRepository {
+class RoomGoalRepository @Inject constructor(private val goalDao: GoalDao, private val bucketDao: SavingsBucketDao) :
+    GoalRepository {
 
     override fun observeGoal(): Flow<Goal?> = goalDao.observeFirst()
 

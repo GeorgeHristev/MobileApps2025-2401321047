@@ -61,7 +61,14 @@ class SeedData(private val today: LocalDate) {
             val isCurrent = month == currentMonth
 
             fun add(day: Int, categoryId: Long, amountCents: Long, note: String? = null) {
-                add(Expense(amountCents = amountCents, categoryId = categoryId, dateEpochDay = dayOf(month, day), note = note))
+                add(
+                    Expense(
+                        amountCents = amountCents,
+                        categoryId = categoryId,
+                        dateEpochDay = dayOf(month, day),
+                        note = note,
+                    ),
+                )
             }
 
             // Essential

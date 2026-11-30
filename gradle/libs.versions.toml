@@ -19,7 +19,7 @@ coroutinesTest = "1.11.0"
 camerax = "1.7.0"
 mlkitBarcodeScanning = "17.3.0"
 ktlintGradle = "14.2.0"
-detekt = "1.23.8"
+detekt = "2.0.0-alpha.6"
 kover = "0.9.9"
 leakcanary = "2.14"
 
@@ -61,5 +61,5 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 room = { id = "androidx.room", version.ref = "room" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
-detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "kover" }

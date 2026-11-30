@@ -145,7 +145,11 @@ private fun PlanCard(uiState: DashboardUiState) {
             when {
                 goal.amountEurCents == null -> SecondaryText(stringResource(R.string.plan_no_rate, goal.currency))
                 goal.rateDate != null -> SecondaryText(
-                    stringResource(R.string.plan_goal_eur, Money.format(goal.amountEurCents), goal.rateDate.toDisplayText()),
+                    stringResource(
+                        R.string.plan_goal_eur,
+                        Money.format(goal.amountEurCents),
+                        goal.rateDate.toDisplayText(),
+                    ),
                 )
             }
         }
@@ -173,7 +177,11 @@ private fun PlanRow(plan: ModePlan, isSelected: Boolean) {
             val status = when {
                 !plan.isPossible -> stringResource(R.string.plan_impossible)
                 plan.monthsToGoal == 0 -> stringResource(R.string.plan_goal_reached)
-                plan.monthsToGoal != null -> pluralStringResource(R.plurals.months_to_goal, plan.monthsToGoal, plan.monthsToGoal)
+                plan.monthsToGoal != null -> pluralStringResource(
+                    R.plurals.months_to_goal,
+                    plan.monthsToGoal,
+                    plan.monthsToGoal,
+                )
                 else -> null
             }
             if (status != null) {
@@ -215,7 +223,8 @@ private fun ComparisonCard(comparison: MonthComparison, today: LocalDate) {
         Text(stringResource(R.string.comparison_previous, Money.format(comparison.previousCents)))
         val change = comparison.changePercent
         val (text, color) = when {
-            change == null -> stringResource(R.string.comparison_no_previous) to MaterialTheme.colorScheme.onSurfaceVariant
+            change == null -> stringResource(R.string.comparison_no_previous) to
+                MaterialTheme.colorScheme.onSurfaceVariant
             change > 0 -> stringResource(R.string.comparison_more, change) to MaterialTheme.colorScheme.error
             change < 0 -> stringResource(R.string.comparison_less, -change) to MaterialTheme.colorScheme.primary
             else -> stringResource(R.string.comparison_same) to MaterialTheme.colorScheme.onSurfaceVariant

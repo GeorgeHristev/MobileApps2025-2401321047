@@ -72,7 +72,11 @@ fun ScannerScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             when {
-                permission != CameraPermission.GRANTED -> PermissionMessage(permission, onRequestPermission, onOpenSettings)
+                permission != CameraPermission.GRANTED -> PermissionMessage(
+                    permission,
+                    onRequestPermission,
+                    onOpenSettings,
+                )
                 cameraUnavailable -> InfoText(stringResource(R.string.camera_unavailable))
                 else -> {
                     CameraPreview(
@@ -110,11 +114,12 @@ private fun PermissionMessage(
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             val permanentlyDenied = permission == CameraPermission.PERMANENTLY_DENIED
-            Text(
-                stringResource(
-                    if (permanentlyDenied) R.string.camera_permission_permanent else R.string.camera_permission_rationale,
-                ),
-            )
+            val messageRes = if (permanentlyDenied) {
+                R.string.camera_permission_permanent
+            } else {
+                R.string.camera_permission_rationale
+            }
+            Text(stringResource(messageRes))
             if (permanentlyDenied) {
                 Button(onClick = onOpenSettings) { Text(stringResource(R.string.open_settings)) }
             } else {

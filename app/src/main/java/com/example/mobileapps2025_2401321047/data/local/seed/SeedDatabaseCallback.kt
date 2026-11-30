@@ -5,11 +5,11 @@ import androidx.room.withTransaction
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.mobileapps2025_2401321047.data.local.AppDatabase
 import com.example.mobileapps2025_2401321047.di.ApplicationScope
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Provider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.launch
 
 /**
  * Room calls [onCreate] only once – when the database file is created on the first app start.

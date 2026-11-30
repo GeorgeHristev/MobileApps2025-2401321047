@@ -5,12 +5,12 @@ import com.example.mobileapps2025_2401321047.data.local.entity.Expense
 import com.example.mobileapps2025_2401321047.data.repository.CategoryRepository
 import com.example.mobileapps2025_2401321047.data.repository.ExpenseRepository
 import com.example.mobileapps2025_2401321047.data.repository.SaveExpenseResult
+import java.time.LocalDate
+import java.time.YearMonth
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
-import java.time.LocalDate
-import java.time.YearMonth
 
 /**
  * Fakes = small in-memory implementations of the repository interfaces.
@@ -60,7 +60,9 @@ class FakeCategoryRepository(initial: List<Category> = emptyList()) : CategoryRe
 
     override fun observeCategories(): Flow<List<Category>> = categories
 
-    override fun observeCategory(id: Long): Flow<Category?> = categories.map { list -> list.firstOrNull { it.id == id } }
+    override fun observeCategory(id: Long): Flow<Category?> = categories.map { list ->
+        list.firstOrNull { it.id == id }
+    }
 
     override suspend fun saveCategory(category: Category) {
         categories.update { list -> list.filterNot { it.id == category.id } + category }

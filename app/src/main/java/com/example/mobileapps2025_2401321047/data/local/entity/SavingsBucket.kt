@@ -9,7 +9,4 @@ import com.example.mobileapps2025_2401321047.domain.model.BucketType
  * [priority] 1 = filled first.
  */
 @Entity(tableName = "savings_buckets")
-data class SavingsBucket(
-    @PrimaryKey val type: BucketType,
-    val priority: Int,
-)
+data class SavingsBucket(@PrimaryKey val type: BucketType, val priority: Int)

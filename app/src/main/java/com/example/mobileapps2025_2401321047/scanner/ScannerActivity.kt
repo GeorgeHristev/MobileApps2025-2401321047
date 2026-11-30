@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -66,10 +67,13 @@ class ScannerActivity : ComponentActivity() {
             startActivity(intent)
         } catch (e: ActivityNotFoundException) {
             // Very unusual device without that settings screen – the manual entry is still available.
+            Log.w(TAG, "App settings screen not found", e)
         }
     }
 
     companion object {
+        private const val TAG = "ScannerActivity"
+
         /** Intent extra key for the scanned QR text. */
         const val EXTRA_QR_TEXT = "extra_qr_text"
     }

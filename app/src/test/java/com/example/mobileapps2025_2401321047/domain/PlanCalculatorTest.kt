@@ -4,13 +4,13 @@ import com.example.mobileapps2025_2401321047.domain.model.BucketType
 import com.example.mobileapps2025_2401321047.domain.model.CategoryBudget
 import com.example.mobileapps2025_2401321047.domain.model.SavingMode
 import com.example.mobileapps2025_2401321047.domain.model.Spending
+import java.time.LocalDate
+import java.time.YearMonth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
-import java.time.YearMonth
 
 class PlanCalculatorTest {
 
@@ -27,14 +27,14 @@ class PlanCalculatorTest {
     @Test
     fun `essential average uses the 3 full months before the current one`() {
         val spending = listOf(
-            spend(rent, 500_00, LocalDate.of(2026, 8, 1)),   // 4 months ago → ignored
+            spend(rent, 500_00, LocalDate.of(2026, 8, 1)), // 4 months ago → ignored
             spend(rent, 500_00, LocalDate.of(2026, 9, 1)),
             spend(food, 100_00, LocalDate.of(2026, 9, 10)),
             spend(rent, 500_00, LocalDate.of(2026, 10, 1)),
             spend(food, 200_00, LocalDate.of(2026, 10, 10)),
-            spend(rent, 600_00, LocalDate.of(2026, 7, 1)),   // too old → ignored
+            spend(rent, 600_00, LocalDate.of(2026, 7, 1)), // too old → ignored
             spend(restaurants, 999_00, LocalDate.of(2026, 10, 5)), // leisure → ignored
-            spend(rent, 900_00, LocalDate.of(2026, 11, 1)),  // current month → ignored
+            spend(rent, 900_00, LocalDate.of(2026, 11, 1)), // current month → ignored
         )
         // Months with data: Aug, Sep, Oct. Essential total = 500 + 600 + 700 = 1800 → 600 per month
         assertEquals(600_00L, PlanCalculator.averageMonthlyEssential(categories, spending, november))
@@ -62,7 +62,7 @@ class PlanCalculatorTest {
 
     @Test
     fun `a mode is impossible when it saves nothing or more than income minus essential`() {
-        assertTrue(PlanCalculator.isPossible(700_00, 1_600_00, 900_00))  // exactly the maximum is OK
+        assertTrue(PlanCalculator.isPossible(700_00, 1_600_00, 900_00)) // exactly the maximum is OK
         assertFalse(PlanCalculator.isPossible(0, 1_600_00, 900_00))
         assertFalse(PlanCalculator.isPossible(-50_00, 1_600_00, 900_00))
         // 20% of 1000 = 200, but only 100 is left after essentials
@@ -72,7 +72,7 @@ class PlanCalculatorTest {
     @Test
     fun `months to goal is rounded up`() {
         assertEquals(4, PlanCalculator.monthsToGoal(neededCents = 1_000_00, monthlySavingsCents = 300_00)) // 3.33 → 4
-        assertEquals(2, PlanCalculator.monthsToGoal(neededCents = 600_00, monthlySavingsCents = 300_00))   // exact
+        assertEquals(2, PlanCalculator.monthsToGoal(neededCents = 600_00, monthlySavingsCents = 300_00)) // exact
         assertEquals(1, PlanCalculator.monthsToGoal(neededCents = 1, monthlySavingsCents = 300_00))
     }
 
@@ -118,8 +118,8 @@ class PlanCalculatorTest {
         )
         val byMode = plans.associateBy { it.mode }
         assertEquals(10, byMode.getValue(SavingMode.STRICT).monthsToGoal) // 100 €/month
-        assertFalse(byMode.getValue(SavingMode.NORMAL).isPossible)        // −150 €
-        assertFalse(byMode.getValue(SavingMode.LEISURE).isPossible)       // 200 € > 100 € available
+        assertFalse(byMode.getValue(SavingMode.NORMAL).isPossible) // −150 €
+        assertFalse(byMode.getValue(SavingMode.LEISURE).isPossible) // 200 € > 100 € available
         assertNull(byMode.getValue(SavingMode.LEISURE).monthsToGoal)
     }
 

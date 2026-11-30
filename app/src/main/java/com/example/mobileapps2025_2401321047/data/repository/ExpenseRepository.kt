@@ -3,9 +3,9 @@ package com.example.mobileapps2025_2401321047.data.repository
 import android.database.sqlite.SQLiteConstraintException
 import com.example.mobileapps2025_2401321047.data.local.dao.ExpenseDao
 import com.example.mobileapps2025_2401321047.data.local.entity.Expense
-import kotlinx.coroutines.flow.Flow
 import java.time.YearMonth
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
 
 /** Result of saving an expense – a duplicate receipt is a normal outcome, not a crash. */
 enum class SaveExpenseResult { SAVED, DUPLICATE_RECEIPT }
@@ -22,18 +22,15 @@ interface ExpenseRepository {
     suspend fun deleteExpense(expense: Expense)
 }
 
-class RoomExpenseRepository @Inject constructor(
-    private val dao: ExpenseDao,
-) : ExpenseRepository {
+class RoomExpenseRepository @Inject constructor(private val dao: ExpenseDao) : ExpenseRepository {
 
     override fun observeExpenses(): Flow<List<Expense>> = dao.observeAll()
 
     /** Translates "a month" into the first and last epoch day, which the DAO understands. */
-    override fun observeExpensesIn(month: YearMonth): Flow<List<Expense>> =
-        dao.observeBetween(
-            fromEpochDay = month.atDay(1).toEpochDay(),
-            toEpochDay = month.atEndOfMonth().toEpochDay(),
-        )
+    override fun observeExpensesIn(month: YearMonth): Flow<List<Expense>> = dao.observeBetween(
+        fromEpochDay = month.atDay(1).toEpochDay(),
+        toEpochDay = month.atEndOfMonth().toEpochDay(),
+    )
 
     override fun observeExpense(id: Long): Flow<Expense?> = dao.observeById(id)
 
@@ -50,7 +47,7 @@ class RoomExpenseRepository @Inject constructor(
         return try {
             dao.upsert(expense)
             SaveExpenseResult.SAVED
-        } catch (e: SQLiteConstraintException) {
+        } catch (expected: SQLiteConstraintException) {
             // The UNIQUE index is the final guarantee (e.g. two saves at the same moment).
             SaveExpenseResult.DUPLICATE_RECEIPT
         }

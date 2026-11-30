@@ -35,11 +35,7 @@ sealed interface SpendingAlert {
  */
 object AlertDetector {
 
-    fun detect(
-        categories: List<CategoryBudget>,
-        spending: List<Spending>,
-        month: YearMonth,
-    ): List<SpendingAlert> {
+    fun detect(categories: List<CategoryBudget>, spending: List<Spending>, month: YearMonth): List<SpendingAlert> {
         val spentByCategory = spending
             .filter { YearMonth.from(it.date) == month }
             .groupBy { it.categoryId }

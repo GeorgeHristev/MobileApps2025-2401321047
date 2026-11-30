@@ -7,22 +7,9 @@ import java.time.LocalDate
  * so domain/ does not depend on the database at all (only plain Kotlin + java.time).
  * The ViewModel converts entities → these models.
  */
-data class CategoryBudget(
-    val id: Long,
-    val name: String,
-    val isEssential: Boolean,
-    val monthlyLimitCents: Long?,
-)
+data class CategoryBudget(val id: Long, val name: String, val isEssential: Boolean, val monthlyLimitCents: Long?)
 
-data class Spending(
-    val categoryId: Long,
-    val amountCents: Long,
-    val date: LocalDate,
-)
+data class Spending(val categoryId: Long, val amountCents: Long, val date: LocalDate)
 
 /** Total spent in one category in one month. */
-data class CategoryTotal(
-    val categoryId: Long,
-    val name: String,
-    val amountCents: Long,
-)
+data class CategoryTotal(val categoryId: Long, val name: String, val amountCents: Long)

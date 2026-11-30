@@ -1,10 +1,10 @@
 package com.example.mobileapps2025_2401321047.data.local.seed
 
+import java.time.LocalDate
+import java.time.YearMonth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
-import java.time.YearMonth
 
 /** Checks that the demo data really shows what the demo needs (pure JVM test, no Android). */
 class SeedDataTest {
@@ -12,10 +12,9 @@ class SeedDataTest {
     private val today = LocalDate.of(2026, 11, 29)
     private val seed = SeedData(today)
 
-    private fun spentIn(month: YearMonth, categoryId: Long): Long =
-        seed.expenses
-            .filter { it.categoryId == categoryId && YearMonth.from(LocalDate.ofEpochDay(it.dateEpochDay)) == month }
-            .sumOf { it.amountCents }
+    private fun spentIn(month: YearMonth, categoryId: Long): Long = seed.expenses
+        .filter { it.categoryId == categoryId && YearMonth.from(LocalDate.ofEpochDay(it.dateEpochDay)) == month }
+        .sumOf { it.amountCents }
 
     @Test
     fun `restaurants exceed their limit only in the current month`() {

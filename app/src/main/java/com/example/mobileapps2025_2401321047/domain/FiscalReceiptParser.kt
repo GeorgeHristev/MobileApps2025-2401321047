@@ -36,6 +36,7 @@ object FiscalReceiptParser {
     private const val PART_COUNT = 5
     private val DEVICE_NUMBER = Regex("^[A-Z0-9]{2,20}$")
     private val RECEIPT_NUMBER = Regex("^\\d{1,20}$")
+
     // STRICT: by default java.time silently "fixes" 2026-02-30 to 2026-02-28; we want it rejected.
     // (STRICT needs "uuuu" for the year, not "yyyy".)
     private val DATE_FORMAT: DateTimeFormatter =
@@ -60,10 +61,9 @@ object FiscalReceiptParser {
     }
 
     /** java.time throws on invalid dates such as 2026-02-30; we turn that into null. */
-    private inline fun <T> parseOrNull(block: () -> T): T? =
-        try {
-            block()
-        } catch (e: DateTimeParseException) {
-            null
-        }
+    private inline fun <T> parseOrNull(block: () -> T): T? = try {
+        block()
+    } catch (e: DateTimeParseException) {
+        null
+    }
 }

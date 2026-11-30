@@ -24,10 +24,7 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideDatabase(
-        @ApplicationContext context: Context,
-        seedCallback: SeedDatabaseCallback,
-    ): AppDatabase =
+    fun provideDatabase(@ApplicationContext context: Context, seedCallback: SeedDatabaseCallback): AppDatabase =
         Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
             .addCallback(seedCallback)
             .build()

@@ -1,0 +1,45 @@
+# Only the differences from detekt's default config (buildUponDefaultConfig = true).
+# Every change here is a Jetpack Compose convention, not a way to hide real problems.
+
+naming:
+  FunctionNaming:
+    # @Composable functions are PascalCase by convention (e.g. ExpensesScreen).
+    ignoreAnnotated: ['Composable']
+  PackageNaming:
+    # The package name comes from the course project name and contains an underscore.
+    active: false
+  MatchingDeclarationName:
+    # Compose files are named after their main composable (PieChart.kt), even when a small
+    # parameter type (PieSlice) is the only class in the file.
+    active: false
+  TopLevelPropertyNaming:
+    # Compose-style constants like SUPPORTED_CURRENCIES are fine.
+    constantPattern: '[A-Z][_A-Z0-9]*'
+
+complexity:
+  LongParameterList:
+    # Stateless composables receive state + one callback per event (state hoisting).
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    # Compose layouts are declarative trees and naturally longer than normal functions.
+    ignoreAnnotated: ['Composable']
+  TooManyFunctions:
+    # A ViewModel has one small public function per UI event (onAgeChange, onSave, ...).
+    allowedFunctionsPerClass: 20
+
+exceptions:
+  SwallowedException:
+    # A caught exception named "expected" is a normal outcome turned into a result value.
+    allowedExceptionNameRegex: '_|(ignore|expected).*'
+
+style:
+  ReturnCount:
+    # Early "?: return null" guard checks (e.g. in the QR parser) keep validation flat and readable.
+    excludeGuardClauses: true
+  MagicNumber:
+    # Unit tests use literal amounts on purpose; dp sizes in UI code are not "magic".
+    excludes: ['**/test/**', '**/androidTest/**']
+    ignoreAnnotated: ['Composable', 'Preview']
+  UnusedPrivateFunction:
+    # @Preview functions are used by Android Studio, not by our code.
+    ignoreAnnotated: ['Preview']

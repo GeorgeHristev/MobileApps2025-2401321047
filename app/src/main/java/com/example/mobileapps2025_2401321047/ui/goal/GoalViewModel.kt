@@ -11,6 +11,7 @@ import com.example.mobileapps2025_2401321047.domain.SUPPORTED_CURRENCIES
 import com.example.mobileapps2025_2401321047.domain.model.BucketType
 import com.example.mobileapps2025_2401321047.domain.moveItem
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** Error and message fields hold string resource IDs (R.string.*); null = none. */
 data class GoalUiState(

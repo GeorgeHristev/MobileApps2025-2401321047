@@ -2,8 +2,8 @@ package com.example.mobileapps2025_2401321047.data.repository
 
 import com.example.mobileapps2025_2401321047.data.local.dao.UserProfileDao
 import com.example.mobileapps2025_2401321047.data.local.entity.UserProfile
-import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Access to the user's profile. ViewModels depend on this interface, not on Room,
@@ -14,9 +14,7 @@ interface ProfileRepository {
     suspend fun saveProfile(profile: UserProfile)
 }
 
-class RoomProfileRepository @Inject constructor(
-    private val dao: UserProfileDao,
-) : ProfileRepository {
+class RoomProfileRepository @Inject constructor(private val dao: UserProfileDao) : ProfileRepository {
 
     override fun observeProfile(): Flow<UserProfile?> = dao.observe()
 

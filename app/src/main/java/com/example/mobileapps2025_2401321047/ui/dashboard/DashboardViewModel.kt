@@ -25,6 +25,11 @@ import com.example.mobileapps2025_2401321047.domain.model.CategoryTotal
 import com.example.mobileapps2025_2401321047.domain.model.SavingMode
 import com.example.mobileapps2025_2401321047.domain.model.Spending
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Instant
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.ZoneId
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -33,11 +38,6 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import java.time.Instant
-import java.time.LocalDate
-import java.time.YearMonth
-import java.time.ZoneId
-import javax.inject.Inject
 
 data class GoalSummary(
     val name: String,
@@ -130,14 +130,18 @@ class DashboardViewModel @Inject constructor(
             today: LocalDate,
         ): DashboardUiState {
             val budgets = categories.map { CategoryBudget(it.id, it.name, it.isEssential, it.monthlyLimitCents) }
-            val spending = expenses.map { Spending(it.categoryId, it.amountCents, LocalDate.ofEpochDay(it.dateEpochDay)) }
+            val spending = expenses.map {
+                Spending(it.categoryId, it.amountCents, LocalDate.ofEpochDay(it.dateEpochDay))
+            }
             val month = YearMonth.from(today)
 
             val essential = PlanCalculator.averageMonthlyEssential(budgets, spending, month)
             val leisureBudget = PlanCalculator.leisureBudget(budgets)
             val emergencyTarget = PlanCalculator.emergencyFundTarget(essential, profile.emergencyMonths)
 
-            val goalEur = goal?.let { CurrencyConverter.toEurCents(it.targetAmountCents, it.currency, rate?.ratePerEur) }
+            val goalEur = goal?.let {
+                CurrencyConverter.toEurCents(it.targetAmountCents, it.currency, rate?.ratePerEur)
+            }
             val needed = goalEur?.let {
                 PlanCalculator.amountNeededForGoal(it, profile.currentSavingsCents, emergencyTarget, priority)
             }
@@ -158,7 +162,9 @@ class DashboardViewModel @Inject constructor(
                         amountCents = it.targetAmountCents,
                         currency = it.currency,
                         amountEurCents = goalEur,
-                        rateDate = rate?.let { r -> Instant.ofEpochMilli(r.fetchedAt).atZone(ZoneId.systemDefault()).toLocalDate() },
+                        rateDate = rate?.let { r ->
+                            Instant.ofEpochMilli(r.fetchedAt).atZone(ZoneId.systemDefault()).toLocalDate()
+                        },
                     )
                 },
                 emergencyMonths = profile.emergencyMonths,

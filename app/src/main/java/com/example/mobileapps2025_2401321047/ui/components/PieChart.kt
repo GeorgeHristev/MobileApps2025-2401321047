@@ -35,11 +35,7 @@ fun chartColors(): List<Color> = with(MaterialTheme.colorScheme) {
  * A thin line in the surface color separates the slices.
  */
 @Composable
-fun PieChart(
-    slices: List<PieSlice>,
-    description: String,
-    modifier: Modifier = Modifier,
-) {
+fun PieChart(slices: List<PieSlice>, description: String, modifier: Modifier = Modifier) {
     val separatorColor = MaterialTheme.colorScheme.surface
     Canvas(
         modifier = modifier
@@ -57,7 +53,14 @@ fun PieChart(
 
         slices.forEach { slice ->
             val sweep = 360f * slice.value / total
-            drawArc(color = slice.color, startAngle = startAngle, sweepAngle = sweep, useCenter = true, topLeft = topLeft, size = arcSize)
+            drawArc(
+                color = slice.color,
+                startAngle = startAngle,
+                sweepAngle = sweep,
+                useCenter = true,
+                topLeft = topLeft,
+                size = arcSize,
+            )
             if (slices.size > 1) {
                 drawArc(
                     color = separatorColor,

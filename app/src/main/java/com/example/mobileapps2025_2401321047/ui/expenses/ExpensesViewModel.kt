@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.mobileapps2025_2401321047.data.repository.CategoryRepository
 import com.example.mobileapps2025_2401321047.data.repository.ExpenseRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
+import java.time.YearMonth
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -13,9 +16,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
-import java.time.LocalDate
-import java.time.YearMonth
-import javax.inject.Inject
 
 /** One row of the list – already prepared for display (category name instead of categoryId). */
 data class ExpenseListItem(

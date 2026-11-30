@@ -19,10 +19,7 @@ import com.example.mobileapps2025_2401321047.ui.profile.ProfileRoute
  * Each *Route composable gets its own ViewModel, scoped to its back stack entry.
  */
 @Composable
-fun FinanceNavHost(
-    navController: NavHostController,
-    modifier: Modifier = Modifier,
-) {
+fun FinanceNavHost(navController: NavHostController, modifier: Modifier = Modifier) {
     NavHost(
         navController = navController,
         startDestination = TopLevelDestination.DASHBOARD.route,

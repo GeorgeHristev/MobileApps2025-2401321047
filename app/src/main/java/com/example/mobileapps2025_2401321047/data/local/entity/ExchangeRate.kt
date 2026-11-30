@@ -10,8 +10,4 @@ import androidx.room.PrimaryKey
  * amount is rounded back to Long cents. [fetchedAt] = epoch millis of the download.
  */
 @Entity(tableName = "exchange_rates")
-data class ExchangeRate(
-    @PrimaryKey val currency: String,
-    val ratePerEur: Double,
-    val fetchedAt: Long,
-)
+data class ExchangeRate(@PrimaryKey val currency: String, val ratePerEur: Double, val fetchedAt: Long)

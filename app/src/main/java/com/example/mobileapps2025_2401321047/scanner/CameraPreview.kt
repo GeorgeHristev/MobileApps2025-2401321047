@@ -1,5 +1,6 @@
 package com.example.mobileapps2025_2401321047.scanner
 
+import android.util.Log
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
@@ -74,11 +75,11 @@ fun CameraPreview(
                     provider.unbindAll()
                     provider.bindToLifecycle(lifecycleOwner, camera, preview, analysis)
                 } catch (e: ExecutionException) {
-                    currentOnCameraUnavailable()
+                    onCameraError(e, currentOnCameraUnavailable)
                 } catch (e: IllegalStateException) {
-                    currentOnCameraUnavailable()
+                    onCameraError(e, currentOnCameraUnavailable)
                 } catch (e: IllegalArgumentException) {
-                    currentOnCameraUnavailable()
+                    onCameraError(e, currentOnCameraUnavailable)
                 }
             },
             ContextCompat.getMainExecutor(context),
@@ -94,4 +95,12 @@ fun CameraPreview(
     }
 
     AndroidView(factory = { previewView }, modifier = modifier)
+}
+
+private const val TAG = "CameraPreview"
+
+/** The camera could not start: keep the reason in Logcat for debugging, show the manual entry instead of crashing. */
+private fun onCameraError(error: Exception, onCameraUnavailable: () -> Unit) {
+    Log.w(TAG, "Camera could not be started", error)
+    onCameraUnavailable()
 }

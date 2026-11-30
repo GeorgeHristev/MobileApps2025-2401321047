@@ -17,8 +17,7 @@ import com.example.mobileapps2025_2401321047.domain.ScannedReceipt
  */
 class ScanReceiptContract : ActivityResultContract<Unit, ScannedReceipt?>() {
 
-    override fun createIntent(context: Context, input: Unit): Intent =
-        Intent(context, ScannerActivity::class.java)
+    override fun createIntent(context: Context, input: Unit): Intent = Intent(context, ScannerActivity::class.java)
 
     override fun parseResult(resultCode: Int, intent: Intent?): ScannedReceipt? =
         if (resultCode == Activity.RESULT_OK) {

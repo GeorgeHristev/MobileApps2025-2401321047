@@ -1,10 +1,10 @@
 package com.example.mobileapps2025_2401321047.domain
 
+import java.time.LocalDate
+import java.time.LocalTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
-import java.time.LocalTime
 
 class FiscalReceiptParserTest {
 
@@ -40,20 +40,20 @@ class FiscalReceiptParserTest {
             null,
             "",
             "   ",
-            "https://example.com",                                // a normal QR link
-            "DT123456*0001234*2026-11-30*14:35:12",                // 4 parts
-            "DT123456*0001234*2026-11-30*14:35:12*23.40*extra",    // 6 parts
-            "*0001234*2026-11-30*14:35:12*23.40",                  // no device number
-            "DT-12*0001234*2026-11-30*14:35:12*23.40",             // invalid device number
-            "DT123456*12A*2026-11-30*14:35:12*23.40",              // receipt number not digits
-            "DT123456*0001234*2026-02-30*14:35:12*23.40",          // 30 February
-            "DT123456*0001234*30.11.2026*14:35:12*23.40",          // wrong date format
-            "DT123456*0001234*2026-11-30*25:00:00*23.40",          // hour 25
-            "DT123456*0001234*2026-11-30*14:35*23.40",             // no seconds
-            "DT123456*0001234*2026-11-30*14:35:12*0",              // zero amount
-            "DT123456*0001234*2026-11-30*14:35:12*-5.00",          // negative amount
-            "DT123456*0001234*2026-11-30*14:35:12*12.345",         // 3 decimals
-            "DT123456*0001234*2026-11-30*14:35:12*abc",            // not a number
+            "https://example.com", // a normal QR link
+            "DT123456*0001234*2026-11-30*14:35:12", // 4 parts
+            "DT123456*0001234*2026-11-30*14:35:12*23.40*extra", // 6 parts
+            "*0001234*2026-11-30*14:35:12*23.40", // no device number
+            "DT-12*0001234*2026-11-30*14:35:12*23.40", // invalid device number
+            "DT123456*12A*2026-11-30*14:35:12*23.40", // receipt number not digits
+            "DT123456*0001234*2026-02-30*14:35:12*23.40", // 30 February
+            "DT123456*0001234*30.11.2026*14:35:12*23.40", // wrong date format
+            "DT123456*0001234*2026-11-30*25:00:00*23.40", // hour 25
+            "DT123456*0001234*2026-11-30*14:35*23.40", // no seconds
+            "DT123456*0001234*2026-11-30*14:35:12*0", // zero amount
+            "DT123456*0001234*2026-11-30*14:35:12*-5.00", // negative amount
+            "DT123456*0001234*2026-11-30*14:35:12*12.345", // 3 decimals
+            "DT123456*0001234*2026-11-30*14:35:12*abc", // not a number
         ).forEach { text ->
             assertNull("\"$text\" should be rejected", FiscalReceiptParser.parse(text))
         }

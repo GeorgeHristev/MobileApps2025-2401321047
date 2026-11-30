@@ -2,11 +2,10 @@ package com.example.mobileapps2025_2401321047.domain
 
 import com.example.mobileapps2025_2401321047.domain.model.CategoryBudget
 import com.example.mobileapps2025_2401321047.domain.model.Spending
+import java.time.YearMonth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
-import java.time.YearMonth
 
 class AlertDetectorTest {
 
@@ -23,7 +22,11 @@ class AlertDetectorTest {
 
     @Test
     fun `leisure category over its limit is overspending`() {
-        val alerts = AlertDetector.detect(categories, listOf(spend(restaurants, 60_00), spend(restaurants, 75_50)), month)
+        val alerts = AlertDetector.detect(
+            categories,
+            listOf(spend(restaurants, 60_00), spend(restaurants, 75_50)),
+            month,
+        )
 
         assertEquals(listOf(SpendingAlert.Overspending("Ресторанти", 135_50, 100_00)), alerts)
         assertEquals(35_50L, alerts.single().excessCents)

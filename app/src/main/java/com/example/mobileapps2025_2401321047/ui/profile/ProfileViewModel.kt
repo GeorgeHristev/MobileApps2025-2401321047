@@ -11,6 +11,7 @@ import com.example.mobileapps2025_2401321047.data.repository.ProfileRepository
 import com.example.mobileapps2025_2401321047.domain.Money
 import com.example.mobileapps2025_2401321047.domain.model.SavingMode
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /** Error and message fields hold string resource IDs (R.string.*); null = none. */
 data class ProfileUiState(
@@ -167,9 +167,11 @@ class ProfileViewModel @Inject constructor(
 
     fun onSaveProfile() {
         savedStateHandle[KEY_SHOW_ERRORS] = true
-        val age = validAge(savedStateHandle[KEY_AGE] ?: "") ?: return
-        val income = validIncomeCents(savedStateHandle[KEY_INCOME] ?: "") ?: return
-        val savings = Money.parseToCents(savedStateHandle[KEY_SAVINGS] ?: "") ?: return
+        val age = validAge(savedStateHandle[KEY_AGE] ?: "")
+        val income = validIncomeCents(savedStateHandle[KEY_INCOME] ?: "")
+        val savings = Money.parseToCents(savedStateHandle[KEY_SAVINGS] ?: "")
+        // Any invalid field → stop; the errors are now visible under the fields.
+        if (age == null || income == null || savings == null) return
 
         viewModelScope.launch {
             profileRepository.saveProfile(
@@ -281,8 +283,7 @@ class ProfileViewModel @Inject constructor(
         fun incomeError(text: String): Int? =
             if (validIncomeCents(text) == null) R.string.error_amount_invalid else null
 
-        fun savingsError(text: String): Int? =
-            if (Money.parseToCents(text) == null) R.string.error_savings else null
+        fun savingsError(text: String): Int? = if (Money.parseToCents(text) == null) R.string.error_savings else null
 
         fun nameError(text: String): Int? = if (text.isBlank()) R.string.error_name_required else null
 

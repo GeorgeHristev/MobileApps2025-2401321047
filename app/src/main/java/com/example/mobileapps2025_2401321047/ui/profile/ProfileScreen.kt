@@ -101,11 +101,7 @@ private fun SavingMode.descriptionRes(): Int = when (this) {
 
 /** Профил: personal data + list of categories. Stateless. */
 @Composable
-fun ProfileScreen(
-    uiState: ProfileUiState,
-    actions: ProfileActions,
-    modifier: Modifier = Modifier,
-) {
+fun ProfileScreen(uiState: ProfileUiState, actions: ProfileActions, modifier: Modifier = Modifier) {
     val snackbarHostState = remember { SnackbarHostState() }
     val messageText = uiState.message?.let { stringResource(it) }
     LaunchedEffect(messageText) {
