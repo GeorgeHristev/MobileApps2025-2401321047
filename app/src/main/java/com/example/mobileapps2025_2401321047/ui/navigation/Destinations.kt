@@ -17,7 +17,7 @@ enum class TopLevelDestination(
 }
 
 /** Routes that are not tabs. Navigation passes only IDs, never whole objects. */
-object ExpenseFormRoute {
+object ExpenseFormDestination {
     const val ARG_ID = "id"
 
     /** Pattern registered in the NavHost. */

@@ -36,6 +36,57 @@
 - Втора: валутни курсове (REST) за цели в друга валута
 - Бъдещо разширение: разделяне на един бон в няколко категории
 
+## Модел на данните (Room)
+Всички суми са `Long` в центове. Датите са `epochDay` (дни от 01.01.1970).
+Таблицата `user_profile` има винаги един ред (`id = 1`). Курсовете са спрямо EUR.
+
+```mermaid
+erDiagram
+    CATEGORIES ||--o{ EXPENSES : "categoryId (FK, RESTRICT)"
+
+    USER_PROFILE {
+        INTEGER id PK "винаги 1"
+        INTEGER age
+        INTEGER monthlyIncomeCents
+        INTEGER currentSavingsCents
+        TEXT savingMode "STRICT | NORMAL | LEISURE"
+        INTEGER emergencyMonths "3 | 6"
+    }
+    CATEGORIES {
+        INTEGER id PK
+        TEXT name
+        INTEGER isEssential "1 = основна, 0 = за забавления"
+        INTEGER monthlyLimitCents "NULL = без лимит"
+    }
+    EXPENSES {
+        INTEGER id PK
+        INTEGER amountCents
+        INTEGER categoryId FK "NOT NULL, индекс"
+        INTEGER dateEpochDay "индекс"
+        TEXT note "NULL"
+        TEXT qrReceiptId UK "NULL, UNIQUE"
+        TEXT photoPath "NULL"
+    }
+    GOALS {
+        INTEGER id PK
+        TEXT name
+        INTEGER targetAmountCents
+        TEXT currency "ISO 4217, напр. EUR, USD"
+    }
+    SAVINGS_BUCKETS {
+        TEXT type PK "EMERGENCY | GOAL | INVESTING"
+        INTEGER priority "1 = първи"
+    }
+    EXCHANGE_RATES {
+        TEXT currency PK
+        REAL ratePerEur "1 EUR = ratePerEur единици"
+        INTEGER fetchedAt "epoch millis"
+    }
+```
+
+Само `expenses` → `categories` има външен ключ. Останалите таблици са независими:
+профилът, целта и приоритетите са по един запис или по един ред за тип, а курсовете са кеш.
+
 ## Обхват
 Демо версия. Начални (seed) данни с разходи за няколко месеца,
 за да се виждат сравненията и известията по време на демонстрацията.

@@ -7,21 +7,116 @@
     <string name="nav_goal">Цел</string>
     <string name="nav_profile">Профил</string>
 
-    <!-- Placeholder screens (Checkpoint A) -->
+    <!-- Common -->
+    <string name="save">Запази</string>
+    <string name="cancel">Отказ</string>
+    <string name="delete">Изтрий</string>
+    <string name="ok">OK</string>
+    <string name="navigate_back">Назад</string>
+    <!-- %1$s = formatted amount, e.g. "1 234,56" -->
+    <string name="amount_eur">%1$s €</string>
+    <!-- %1$s = formatted amount, %2$s = currency code -->
+    <string name="amount_with_currency">%1$s %2$s</string>
+    <string name="error_amount_invalid">Въведете сума, по-голяма от 0 (напр. 12,50)</string>
+    <string name="error_name_required">Въведете име</string>
+
+    <string-array name="month_names">
+        <item>Януари</item>
+        <item>Февруари</item>
+        <item>Март</item>
+        <item>Април</item>
+        <item>Май</item>
+        <item>Юни</item>
+        <item>Юли</item>
+        <item>Август</item>
+        <item>Септември</item>
+        <item>Октомври</item>
+        <item>Ноември</item>
+        <item>Декември</item>
+    </string-array>
+    <!-- %1$s = month name, %2$d = year -->
+    <string name="month_title">%1$s %2$d</string>
+
+    <!-- Dashboard (placeholder) -->
     <string name="dashboard_placeholder">Тук ще се показват планът за целта, спешният фонд, известията и диаграмата на разходите.</string>
-    <string name="expenses_placeholder">Тук ще се показва списъкът с разходи по месеци.</string>
-    <string name="goal_placeholder">Тук ще се задават целта (сума и валута) и редът на разпределение.</string>
-    <string name="profile_placeholder">Тук ще се въвеждат възраст, доход, спестявания, режим на спестяване и категории.</string>
+
+    <!-- Expenses list -->
+    <string name="previous_month">Предишен месец</string>
+    <string name="next_month">Следващ месец</string>
+    <string name="expenses_total">Общо: %1$s €</string>
+    <string name="expenses_empty">Няма разходи за този месец.</string>
+    <string name="add_expense">Добави разход</string>
 
     <!-- Expense form -->
     <string name="expense_new_title">Нов разход</string>
     <string name="expense_edit_title">Редакция на разход</string>
-    <string name="expense_form_placeholder">Тук ще бъде формата за сума, дата и категория.</string>
-    <string name="add_expense">Добави разход</string>
-    <string name="navigate_back">Назад</string>
+    <string name="field_amount_eur">Сума (€)</string>
+    <string name="field_category">Категория</string>
+    <string name="field_date">Дата</string>
+    <string name="field_note">Бележка (по избор)</string>
+    <string name="error_category_required">Изберете категория</string>
+    <string name="delete_expense">Изтрий разхода</string>
+    <string name="delete_expense_title">Изтриване на разход</string>
+    <string name="delete_expense_message">Сигурни ли сте, че искате да изтриете този разход? Действието е необратимо.</string>
     <string name="scan_receipt">Сканирай бон</string>
     <string name="scan_cancelled">Сканирането е отменено.</string>
     <string name="scan_result">Сканиран код: %1$s</string>
+
+    <!-- Profile -->
+    <string name="profile_personal_section">Лични данни</string>
+    <string name="field_age">Възраст</string>
+    <string name="field_income">Месечен доход (€)</string>
+    <string name="field_savings">Налични спестявания (€)</string>
+    <string name="error_age">Въведете възраст между 14 и 120</string>
+    <string name="error_savings">Въведете сума (може и 0)</string>
+    <string name="saving_mode_title">Режим на спестяване</string>
+    <string name="saving_mode_strict">Строг</string>
+    <string name="saving_mode_strict_description">Спестявате всичко след основните разходи</string>
+    <string name="saving_mode_normal">Нормален</string>
+    <string name="saving_mode_normal_description">Като строгия, но остава бюджет за забавления</string>
+    <string name="saving_mode_leisure">Свободен</string>
+    <string name="saving_mode_leisure_description">Спестявате 20% от дохода</string>
+    <string name="emergency_title">Спешен фонд</string>
+    <!-- %1$d = 3 or 6 -->
+    <string name="emergency_months">%1$d месеца основни разходи</string>
+    <string name="save_profile">Запази профила</string>
+    <string name="profile_saved">Профилът е запазен.</string>
+
+    <!-- Categories -->
+    <string name="categories_title">Категории</string>
+    <string name="add_category">Добави категория</string>
+    <string name="category_essential">Основна</string>
+    <string name="category_leisure">За забавления</string>
+    <!-- %1$s = formatted limit -->
+    <string name="category_limit">Лимит: %1$s €</string>
+    <string name="category_no_limit">Без лимит</string>
+    <string name="category_new_title">Нова категория</string>
+    <string name="category_edit_title">Редакция на категория</string>
+    <string name="field_category_name">Име</string>
+    <string name="field_category_essential">Основна категория</string>
+    <string name="field_category_limit">Месечен лимит (€, по избор)</string>
+    <string name="error_limit_invalid">Въведете сума или оставете полето празно</string>
+    <string name="category_saved">Категорията е запазена.</string>
+    <string name="category_deleted">Категорията е изтрита.</string>
+    <string name="category_in_use">Категорията има разходи и не може да бъде изтрита.</string>
+
+    <!-- Goal -->
+    <string name="goal_section">Цел</string>
+    <string name="field_goal_name">Име на целта</string>
+    <!-- %1$s = currency code -->
+    <string name="field_goal_amount">Сума (%1$s)</string>
+    <string name="field_currency">Валута</string>
+    <string name="save_goal">Запази целта</string>
+    <string name="goal_saved">Целта е запазена.</string>
+    <string name="priority_title">Ред на разпределение</string>
+    <string name="priority_hint">Месечните спестявания отиват първо в най-горната позиция.</string>
+    <!-- %1$d = position, %2$s = bucket name -->
+    <string name="priority_item">%1$d. %2$s</string>
+    <string name="bucket_emergency">Спешен фонд</string>
+    <string name="bucket_goal">Цел</string>
+    <string name="bucket_investing">Инвестиции</string>
+    <string name="move_up">Премести нагоре</string>
+    <string name="move_down">Премести надолу</string>
 
     <!-- Scanner -->
     <string name="scanner_title">Сканиране на бон</string>
