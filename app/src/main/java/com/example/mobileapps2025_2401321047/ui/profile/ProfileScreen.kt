@@ -46,6 +46,7 @@ import com.example.mobileapps2025_2401321047.data.local.entity.UserProfile
 import com.example.mobileapps2025_2401321047.domain.Money
 import com.example.mobileapps2025_2401321047.domain.model.SavingMode
 import com.example.mobileapps2025_2401321047.ui.components.AmountField
+import com.example.mobileapps2025_2401321047.ui.components.labelRes
 
 @Composable
 fun ProfileRoute(viewModel: ProfileViewModel = hiltViewModel()) {
@@ -90,13 +91,6 @@ data class ProfileActions(
     val onEditorDismiss: () -> Unit,
     val onMessageShown: () -> Unit,
 )
-
-@StringRes
-private fun SavingMode.labelRes(): Int = when (this) {
-    SavingMode.STRICT -> R.string.saving_mode_strict
-    SavingMode.NORMAL -> R.string.saving_mode_normal
-    SavingMode.LEISURE -> R.string.saving_mode_leisure
-}
 
 @StringRes
 private fun SavingMode.descriptionRes(): Int = when (this) {

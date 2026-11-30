@@ -7,7 +7,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import com.example.mobileapps2025_2401321047.ui.dashboard.DashboardScreen
+import com.example.mobileapps2025_2401321047.ui.dashboard.DashboardRoute
 import com.example.mobileapps2025_2401321047.ui.expenses.ExpenseFormRoute
 import com.example.mobileapps2025_2401321047.ui.expenses.ExpensesRoute
 import com.example.mobileapps2025_2401321047.ui.goal.GoalRoute
@@ -28,7 +28,7 @@ fun FinanceNavHost(
         startDestination = TopLevelDestination.DASHBOARD.route,
         modifier = modifier,
     ) {
-        composable(TopLevelDestination.DASHBOARD.route) { DashboardScreen() }
+        composable(TopLevelDestination.DASHBOARD.route) { DashboardRoute() }
 
         composable(TopLevelDestination.EXPENSES.route) {
             ExpensesRoute(

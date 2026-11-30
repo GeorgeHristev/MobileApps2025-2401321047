@@ -37,8 +37,59 @@
     <!-- %1$s = month name, %2$d = year -->
     <string name="month_title">%1$s %2$d</string>
 
-    <!-- Dashboard (placeholder) -->
-    <string name="dashboard_placeholder">Тук ще се показват планът за целта, спешният фонд, известията и диаграмата на разходите.</string>
+    <!-- Dashboard: alerts. %1$s = category, %2$s spent, %3$s limit, %4$s excess (formatted amounts) -->
+    <string name="alert_overspending">%1$s: %2$s € при лимит %3$s € (+%4$s €). Помислете дали да пренасочите тази сума към спестяванията.</string>
+    <string name="alert_over_budget">Напомняне: %1$s – %2$s € при бюджет %3$s € (+%4$s €).</string>
+    <!-- %1$s = saving mode name -->
+    <string name="alert_mode_impossible">Режимът „%1$s“ не е възможен при сегашния доход и основни разходи. Изберете друг режим в Профил.</string>
+
+    <!-- Dashboard: plan -->
+    <string name="plan_title">План за целта</string>
+    <!-- %1$s = goal name, %2$s = amount, %3$s = currency -->
+    <string name="plan_goal">%1$s: %2$s %3$s</string>
+    <!-- %1$s = amount in EUR, %2$s = date of the rate -->
+    <string name="plan_goal_eur">≈ %1$s € по курс от %2$s</string>
+    <!-- %1$s = currency code -->
+    <string name="plan_no_rate">Няма изтеглен курс за %1$s, затова месеците до целта не могат да се изчислят.</string>
+    <string name="plan_no_goal">Няма зададена цел.</string>
+    <string name="plan_selected">избран</string>
+    <string name="plan_impossible">невъзможен</string>
+    <string name="plan_goal_reached">целта е постигната</string>
+    <!-- %1$s = amount per month -->
+    <string name="plan_per_month">%1$s € / месец</string>
+    <plurals name="months_to_goal">
+        <item quantity="one">%d месец до целта</item>
+        <item quantity="other">%d месеца до целта</item>
+    </plurals>
+    <!-- %1$s = essential average, %2$s = leisure budget -->
+    <string name="plan_basis">Основни разходи (средно за последните 3 месеца): %1$s €. Бюджет за забавления: %2$s €.</string>
+
+    <!-- Dashboard: emergency fund. %1$d = months -->
+    <string name="emergency_card_title">Спешен фонд (%1$d месеца)</string>
+    <!-- %1$s = current savings, %2$s = target -->
+    <string name="emergency_progress">%1$s € от %2$s €</string>
+
+    <!-- Dashboard: comparison. %1$d = day of month -->
+    <string name="comparison_title">Сравнение с миналия месец</string>
+    <string name="comparison_period">За дните от 1 до %1$d число</string>
+    <string name="comparison_current">Този месец: %1$s €</string>
+    <string name="comparison_previous">Миналия месец: %1$s €</string>
+    <string name="comparison_more">%1$d%% повече</string>
+    <string name="comparison_less">%1$d%% по-малко</string>
+    <string name="comparison_same">Без промяна</string>
+    <string name="comparison_no_previous">Няма разходи за миналия месец</string>
+
+    <!-- Dashboard: pie chart. %1$s = month title -->
+    <string name="pie_title">Разходи по категории – %1$s</string>
+    <string name="pie_empty">Още няма разходи този месец.</string>
+    <string name="pie_description">Кръгова диаграма на разходите по категории за текущия месец</string>
+    <!-- %1$s = amount, %2$d = percent -->
+    <string name="pie_legend_value">%1$s € · %2$d%%</string>
+
+    <!-- Dashboard: investment projection. %1$s = monthly amount, %2$d = years, %3$d = annual %, %4$s = result -->
+    <string name="projection_title">Прогноза за инвестиции</string>
+    <string name="projection_text">Ако инвестирате %1$s € месечно за %2$d години при %3$d%% годишна доходност, ще имате около %4$s €.</string>
+    <string name="projection_disclaimer">Прогнозата е само илюстрация и не е финансов съвет. Реалната доходност може да бъде различна, включително отрицателна.</string>
 
     <!-- Expenses list -->
     <string name="previous_month">Предишен месец</string>
