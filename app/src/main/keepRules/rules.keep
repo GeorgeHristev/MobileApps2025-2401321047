@@ -1,12 +1,15 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
-#
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# R8 keep rules for the release build (AGP combines all files in src/main/keepRules).
+# Room, Hilt, Compose, Navigation, CameraX and ML Kit ship their own rules inside their libraries,
+# so only app-specific rules are needed here.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Keep file names and line numbers in crash stack traces (class names stay obfuscated).
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# Our enums are stored by their NAME (Room columns, SavedStateHandle: "STRICT", "EMERGENCY").
+# Keep the constant names so that valueOf(name) always finds them after R8.
+-keepclassmembers enum com.example.mobileapps2025_2401321047.domain.model.** {
+    <fields>;
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}

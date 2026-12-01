@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -9,6 +11,15 @@ plugins {
     alias(libs.plugins.ktlint)
     alias(libs.plugins.detekt)
     alias(libs.plugins.kover)
+}
+
+/**
+ * Release signing data (keystore path and passwords) is read from keystore.properties in the
+ * project root. That file and the keystore itself are in .gitignore – secrets never go to GitHub.
+ */
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
 }
 
 android {
@@ -27,12 +38,28 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        // Created only when keystore.properties exists, so the project still builds on a machine without it.
+        if (keystoreProperties.isNotEmpty()) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            optimization {
-                enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
-            }
+            // R8: removes unused code and renames classes (smaller, harder to reverse engineer) ...
+            isMinifyEnabled = true
+            // ... and then removes resources that no code uses any more.
+            isShrinkResources = true
+            // Android's default rules + our own rules in src/main/keepRules/ (picked up automatically).
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            // null (unsigned APK) when keystore.properties is missing.
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {

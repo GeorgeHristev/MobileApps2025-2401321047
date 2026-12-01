@@ -12,6 +12,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToLog
+import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Rule
 import org.junit.Test
@@ -19,7 +20,7 @@ import org.junit.runner.RunWith
 
 /**
  * Main scenario, end to end on a device: open "Разходи" → "+" → fill the form → save
- * → the new expense is visible in the list.
+ * → the new expense is visible in the list → system Back (Espresso) returns to "Табло".
  *
  * Runs the real app (MainActivity + Hilt + Room with the demo data), the way a user would.
  * Texts are read from strings.xml, so the test does not break when a label is reworded.
@@ -67,6 +68,11 @@ class AddExpenseScenarioTest {
         // 4. The new expense is in the list (its row shows "date · note").
         waitForText(note, substring = true)
         composeRule.onNodeWithText(note, substring = true).assertIsDisplayed()
+
+        // 5. Espresso: the system Back button leaves "Разходи" and returns to the start tab (Табло).
+        Espresso.pressBack()
+        waitForText(text(R.string.plan_title))
+        composeRule.onNodeWithText(text(R.string.plan_title)).assertIsDisplayed()
     }
 
     private companion object {
